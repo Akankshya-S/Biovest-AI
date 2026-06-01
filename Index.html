@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BioVest AI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+  <div class="background"></div>
+
+  <div class="container">
+
+    <div class="hero">
+
+      <h1>
+        BioVest <span>AI</span>
+      </h1>
+
+      <p>
+        AI-powered biotech investment intelligence platform
+      </p>
+
+      <div class="sub">
+        Predict scientific failure before the market does.
+      </div>
+
+    </div>
+
+    <!-- INPUT -->
+
+    <div class="card">
+
+      <h2>
+        Drug Analysis
+      </h2>
+
+      <div class="input-grid">
+
+        <input
+          type="text"
+          id="drugInput"
+          placeholder="Enter Drug Name"
+        >
+
+      </div>
+
+      <button onclick="analyzeDrug()">
+        Run Investment Analysis
+      </button>
+
+    </div>
+
+    <!-- LOADING -->
+
+    <div id="loading" class="loading hidden">
+
+      <div class="loader"></div>
+
+      <h2>
+        Running AI analysis...
+      </h2>
+
+    </div>
+
+    <!-- RESULTS -->
+
+    <div id="results" class="hidden">
+
+      <!-- TOP -->
+
+      <div class="top-grid">
+
+        <div class="card investment-card">
+
+          <div
+            id="scoreRing"
+            class="score-ring green-ring"
+          >
+
+            <span id="scoreValue">
+              91
+            </span>
+
+          </div>
+
+          <h2 id="investmentVerdict"></h2>
+
+          <div
+            id="riskBadge"
+            class="risk-safe"
+          ></div>
+
+          <p id="mainExplanation"></p>
+
+        </div>
+
+        <div class="card">
+
+          <h2>
+            Investment Intelligence
+          </h2>
+
+          <canvas id="radarChart"></canvas>
+
+        </div>
+
+      </div>
+
+      <!-- OVERVIEW -->
+
+      <div class="card">
+
+        <h2>
+          Drug Intelligence Overview
+        </h2>
+
+        <div class="overview-grid">
+
+          <div class="info-box">
+            <h3>Purpose</h3>
+            <p id="purpose"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Prevention</h3>
+            <p id="prevention"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Treatment</h3>
+            <p id="cure"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>FDA Status</h3>
+            <p id="fda"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Approval Chance</h3>
+            <p id="approval"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Market Fit</h3>
+            <p id="marketFit"></p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MARKET -->
+
+      <div class="card">
+
+        <h2>
+          Market & Safety Intelligence
+        </h2>
+
+        <div class="overview-grid">
+
+          <div class="info-box">
+            <h3>Safety Risk</h3>
+            <p id="safetyRisk"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Regulatory Risk</h3>
+            <p id="regulatoryRisk"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Investor Confidence</h3>
+            <p id="investorConfidence"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Commercial Potential</h3>
+            <p id="commercialPotential"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Failure Probability</h3>
+            <p id="failureProbability"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Market Saturation</h3>
+            <p id="marketSaturation"></p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RISK METER -->
+
+      <div class="card">
+
+        <h2>
+          Real-Time Risk Meter
+        </h2>
+
+        <div class="risk-meter">
+
+          <div
+            id="meterFill"
+            class="meter-fill"
+          ></div>
+
+        </div>
+
+        <div
+          id="meterText"
+          class="meter-text"
+        ></div>
+
+      </div>
+
+      <!-- BAR -->
+
+      <div class="card">
+
+        <h2>
+          Clinical Trial Success Probability
+        </h2>
+
+        <canvas id="barChart"></canvas>
+
+      </div>
+
+      <!-- LINE -->
+
+      <div class="card">
+
+        <h2>
+          Market Growth Forecast
+        </h2>
+
+        <canvas id="lineChart"></canvas>
+
+      </div>
+
+      <!-- FAILURE -->
+
+      <div class="card">
+
+        <h2>
+          Failure Prediction Engine
+        </h2>
+
+        <div id="failurePredictions"></div>
+
+      </div>
+
+      <!-- STRENGTHS -->
+
+      <div class="bottom-grid">
+
+        <div class="card">
+
+          <h2>
+            Positive Indicators
+          </h2>
+
+          <div id="strengths"></div>
+
+        </div>
+
+        <div class="card">
+
+          <h2>
+            Investor Risks
+          </h2>
+
+          <div id="risks"></div>
+
+        </div>
+
+      </div>
+
+      <!-- AI -->
+
+      <div class="card">
+
+        <h2>
+          AI Investment Explanation
+        </h2>
+
+        <p id="aiText"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
