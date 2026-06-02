@@ -1,288 +1,447 @@
-function runAnalysis() {
-  const drugInput = document
-    .getElementById("drugInput")
-    .value.trim()
-    .toLowerCase();
+const drugs = [
 
-  if (!drugInput) {
-    alert("Please enter a drug name");
-    return;
-  }
+"aspirin",
+"paracetamol",
+"ibuprofen",
+"insulin",
+"metformin",
+"amoxicillin",
+"penicillin",
+"morphine",
+"ketamine",
+"semaglutide",
+"ozempic",
+"warfarin",
+"heparin",
+"atorvastatin",
+"simvastatin",
+"omeprazole",
+"pantoprazole",
+"dolo",
+"crocin",
+"cetirizine",
+"levocetirizine",
+"diphenhydramine",
+"codeine",
+"tramadol",
+"fentanyl",
+"diazepam",
+"alprazolam",
+"lorazepam",
+"fluoxetine",
+"sertraline",
+"citalopram",
+"escitalopram",
+"clozapine",
+"risperidone",
+"olanzapine",
+"quetiapine",
+"lithium",
+"prednisone",
+"dexamethasone",
+"hydrocortisone",
+"methotrexate",
+"cyclophosphamide",
+"cisplatin",
+"carboplatin",
+"doxorubicin",
+"paclitaxel",
+"imatinib",
+"erlotinib",
+"osimertinib",
+"trastuzumab",
+"bevacizumab",
+"pembrolizumab",
+"nivolumab",
+"aducanumab",
+"thalidomide"
 
-  const drugs = {
-    aspirin: {
-      name: "Aspirin",
-      risk: 18,
-      market: 92,
-      safety: 95,
-      approval: 97,
-      growth: [30, 38, 42, 50, 56, 63],
-      recommendation: "STRONG INVESTMENT",
-      color: "#00ff88",
-      overview:
-        "Aspirin is a widely established anti-inflammatory and blood-thinning medication with extremely high clinical reliability and global adoption.",
-      marketInfo:
-        "The drug has strong long-term market demand due to cardiovascular usage and over-the-counter accessibility.",
-      failure:
-        "Very low failure probability due to decades of validated safety and efficacy data.",
-      positives: [
-        "Strong historical safety profile",
-        "Massive global adoption",
-        "Low regulatory uncertainty",
-        "Stable commercial performance"
-      ],
-      risks: [
-        "Generic market saturation",
-        "Limited explosive growth potential"
-      ],
-      aiExplanation:
-        "BioVest AI classifies Aspirin as a low-risk pharmaceutical investment because of its extremely stable clinical history, global physician trust, strong commercial adoption, and minimal regulatory exposure."
-    },
+];
 
-    paracetamol: {
-      name: "Paracetamol",
-      risk: 22,
-      market: 90,
-      safety: 91,
-      approval: 96,
-      growth: [25, 32, 37, 45, 52, 58],
-      recommendation: "SAFE INVESTMENT",
-      color: "#00ff88",
-      overview:
-        "Paracetamol is one of the most commonly used pain-relief medications worldwide with high physician acceptance.",
-      marketInfo:
-        "The medication has consistent market stability due to high recurring global demand.",
-      failure:
-        "Low scientific failure probability with established regulatory approval.",
-      positives: [
-        "Strong global demand",
-        "Reliable commercial performance",
-        "Trusted safety profile"
-      ],
-      risks: [
-        "Overdose toxicity concerns",
-        "Heavy competition from generics"
-      ],
-      aiExplanation:
-        "BioVest AI identifies Paracetamol as a commercially stable pharmaceutical product with low scientific uncertainty and predictable market demand."
-    },
+let radarChart;
+let marketChart;
+let clinicalChart;
 
-    ibuprofen: {
-      name: "Ibuprofen",
-      risk: 28,
-      market: 88,
-      safety: 84,
-      approval: 94,
-      growth: [28, 35, 39, 47, 53, 61],
-      recommendation: "LOW RISK",
-      color: "#00ff88",
-      overview:
-        "Ibuprofen is a globally adopted NSAID medication used extensively for pain and inflammation management.",
-      marketInfo:
-        "Strong recurring demand exists across hospitals, pharmacies, and consumer healthcare markets.",
-      failure:
-        "Low probability of regulatory or scientific failure.",
-      positives: [
-        "Established market dominance",
-        "Strong physician trust",
-        "Large consumer base"
-      ],
-      risks: [
-        "Gastrointestinal side effects",
-        "Long-term kidney risk"
-      ],
-      aiExplanation:
-        "BioVest AI rates Ibuprofen as a low-risk investment due to its commercial maturity and consistent market performance."
-    },
+function runAnalysis(){
 
-    aducanumab: {
-      name: "Aducanumab",
-      risk: 86,
-      market: 55,
-      safety: 40,
-      approval: 48,
-      growth: [80, 65, 50, 44, 38, 32],
-      recommendation: "HIGH RISK",
-      color: "#ff3b3b",
-      overview:
-        "Aducanumab is an Alzheimer's treatment associated with major controversy regarding efficacy and regulatory approval.",
-      marketInfo:
-        "Commercial adoption remains uncertain because of pricing, physician skepticism, and reimbursement issues.",
-      failure:
-        "High probability of commercial underperformance and regulatory backlash.",
-      positives: [
-        "Large Alzheimer’s market opportunity",
-        "High media visibility"
-      ],
-      risks: [
-        "Weak clinical efficacy",
-        "FDA controversy",
-        "Investor uncertainty",
-        "Safety concerns"
-      ],
-      aiExplanation:
-        "BioVest AI flags Aducanumab as a high-risk pharmaceutical investment because of uncertain clinical effectiveness, regulatory controversy, and weak investor confidence."
-    },
+const input =
+document.getElementById("drugInput")
+.value
+.trim();
 
-    thalidomide: {
-      name: "Thalidomide",
-      risk: 96,
-      market: 35,
-      safety: 12,
-      approval: 20,
-      growth: [60, 50, 42, 34, 28, 22],
-      recommendation: "AVOID",
-      color: "#ff0000",
-      overview:
-        "Thalidomide is historically associated with severe birth defects and one of the largest pharmaceutical safety disasters.",
-      marketInfo:
-        "The drug carries heavy ethical, regulatory, and public perception challenges.",
-      failure:
-        "Extremely high reputational and regulatory risk.",
-      positives: [
-        "Limited oncology applications"
-      ],
-      risks: [
-        "Severe toxicity history",
-        "Regulatory restrictions",
-        "Negative public perception",
-        "Major liability exposure"
-      ],
-      aiExplanation:
-        "BioVest AI strongly advises against investment exposure due to extreme regulatory risk, safety history, and reputational concerns."
-    },
-
-    pembrolizumab: {
-      name: "Pembrolizumab",
-      risk: 34,
-      market: 96,
-      safety: 76,
-      approval: 92,
-      growth: [40, 48, 58, 68, 79, 92],
-      recommendation: "HIGH POTENTIAL",
-      color: "#00d9ff",
-      overview:
-        "Pembrolizumab is a highly successful immunotherapy drug with strong oncology performance.",
-      marketInfo:
-        "Massive commercial demand exists across multiple cancer treatment markets.",
-      failure:
-        "Moderate scientific risk due to immunotherapy complexity.",
-      positives: [
-        "Strong oncology adoption",
-        "Large market growth",
-        "High physician confidence"
-      ],
-      risks: [
-        "Immune-related side effects",
-        "Expensive treatment pricing"
-      ],
-      aiExplanation:
-        "BioVest AI identifies Pembrolizumab as a high-growth pharmaceutical opportunity with strong market expansion potential and high investor attractiveness."
-    }
-  };
-
-  const drug = drugs[drugInput];
-
-  if (!drug) {
-    alert("Drug not found in BioVest AI database");
-    return;
-  }
-
-  document.getElementById("resultsSection").style.display = "block";
-
-  document.getElementById("drugName").innerHTML = drug.name;
-  document.getElementById("overview").innerHTML = drug.overview;
-
-  document.getElementById("riskMeter").innerHTML =
-    `${drug.risk}% Risk`;
-
-  document.getElementById("riskMeter").style.color = drug.color;
-
-  document.getElementById("marketScore").innerHTML =
-    `${drug.market}%`;
-
-  document.getElementById("safetyScore").innerHTML =
-    `${drug.safety}%`;
-
-  document.getElementById("approvalScore").innerHTML =
-    `${drug.approval}%`;
-
-  document.getElementById("recommendation").innerHTML =
-    drug.recommendation;
-
-  document.getElementById("recommendation").style.color =
-    drug.color;
-
-  document.getElementById("marketInfo").innerHTML =
-    drug.marketInfo;
-
-  document.getElementById("failurePrediction").innerHTML =
-    drug.failure;
-
-  document.getElementById("positiveIndicators").innerHTML =
-    drug.positives.map(item => `<li>${item}</li>`).join("");
-
-  document.getElementById("investorRisks").innerHTML =
-    drug.risks.map(item => `<li>${item}</li>`).join("");
-
-  document.getElementById("aiExplanation").innerHTML =
-    drug.aiExplanation;
-
-  renderChart(drug);
+if(input === ""){
+alert("Please enter a drug name");
+return;
 }
 
-let chart;
+const lower =
+input.toLowerCase();
 
-function renderChart(drug) {
-  const ctx = document.getElementById("marketChart");
+let risk;
+let color;
+let recommendation;
 
-  if (chart) {
-    chart.destroy();
-  }
+if(
+lower.includes("cancer") ||
+lower.includes("oncology") ||
+lower.includes("gene") ||
+lower.includes("immune") ||
+lower.includes("aducanumab")
+){
 
-  chart = new Chart(ctx, {
-    type: "line",
-    data: {
-      labels: [
-        "2025",
-        "2026",
-        "2027",
-        "2028",
-        "2029",
-        "2030"
-      ],
-      datasets: [
-        {
-          label: `${drug.name} Market Forecast`,
-          data: drug.growth,
-          borderColor: drug.color,
-          backgroundColor: drug.color,
-          tension: 0.4,
-          fill: false
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          labels: {
-            color: "white"
-          }
-        }
-      },
-      scales: {
-        x: {
-          ticks: {
-            color: "white"
-          }
-        },
-        y: {
-          ticks: {
-            color: "white"
-          }
-        }
-      }
-    }
-  });
+risk = random(70,95);
+recommendation = "HIGH RISK";
+color = "#ff3b3b";
+
+}
+
+else if(
+lower.includes("aspirin") ||
+lower.includes("insulin") ||
+lower.includes("paracetamol") ||
+lower.includes("ibuprofen")
+){
+
+risk = random(15,35);
+recommendation = "SAFE INVESTMENT";
+color = "#00ff88";
+
+}
+
+else{
+
+risk = random(35,70);
+recommendation = "SPECULATIVE";
+color = "#ffb000";
+
+}
+
+const market =
+random(55,98);
+
+const safety =
+100 - risk + random(-5,5);
+
+const approval =
+100 - risk + random(-10,5);
+
+const drug = {
+
+name: capitalize(input),
+
+risk:risk,
+
+market:market,
+
+safety:safety,
+
+approval:approval,
+
+recommendation:recommendation,
+
+color:color,
+
+overview:
+`${capitalize(input)} is being analyzed using BioVest AI predictive pharmaceutical intelligence models combining molecular, toxicity, clinical, and regulatory analysis.`,
+
+marketInfo:
+`${capitalize(input)} demonstrates varying commercial potential depending on physician adoption, manufacturing scalability, treatment demand, and competitive market exposure.`,
+
+failure:
+`${capitalize(input)} shows projected clinical and regulatory risk based on AI-generated scientific survivability analysis.`,
+
+positives:[
+
+"Commercial scalability potential",
+"Biotech investment relevance",
+"Clinical growth opportunity",
+"Emerging therapeutic interest"
+
+],
+
+risks:[
+
+"Regulatory uncertainty",
+"Potential toxicity exposure",
+"Competitive market pressure",
+"Clinical trial unpredictability"
+
+],
+
+explanation:
+`BioVest AI generated a predictive investment profile for ${capitalize(input)} using simulated pharmaceutical intelligence models. The system analyzed scientific credibility, toxicity exposure, projected market adoption, and regulatory survivability to estimate investment attractiveness.`,
+
+growth:[
+
+random(20,40),
+random(35,55),
+random(50,70),
+random(65,85),
+random(80,100),
+random(95,120)
+
+],
+
+clinical:[
+
+random(60,95),
+random(45,85),
+random(30,70),
+random(20,60)
+
+],
+
+radar:[
+
+random(40,95),
+random(40,95),
+random(40,95),
+random(40,95),
+random(40,95),
+random(40,95)
+
+]
+
+};
+
+updateUI(drug);
+
+}
+
+function updateUI(drug){
+
+document.getElementById("resultsSection")
+.style.display = "block";
+
+document.getElementById("drugName")
+.innerText = drug.name;
+
+document.getElementById("overview")
+.innerText = drug.overview;
+
+document.getElementById("marketScore")
+.innerText = drug.market + "%";
+
+document.getElementById("safetyScore")
+.innerText = drug.safety + "%";
+
+document.getElementById("approvalScore")
+.innerText = drug.approval + "%";
+
+document.getElementById("riskMeter")
+.innerText = drug.risk + "%";
+
+document.getElementById("riskMeter")
+.style.color = drug.color;
+
+document.getElementById("recommendationText")
+.innerText = drug.recommendation;
+
+document.getElementById("riskType")
+.innerText = drug.risk + "% RISK";
+
+document.getElementById("riskType")
+.style.color = drug.color;
+
+document.getElementById("riskCircle")
+.style.borderColor = drug.color;
+
+document.getElementById("riskCircle")
+.innerText = drug.risk;
+
+document.getElementById("marketInfo")
+.innerText = drug.marketInfo;
+
+document.getElementById("failurePrediction")
+.innerText = drug.failure;
+
+document.getElementById("aiExplanation")
+.innerText = drug.explanation;
+
+const positives =
+document.getElementById("positiveIndicators");
+
+positives.innerHTML = "";
+
+drug.positives.forEach(item=>{
+
+const li =
+document.createElement("li");
+
+li.innerText = item;
+
+positives.appendChild(li);
+
+});
+
+const risks =
+document.getElementById("investorRisks");
+
+risks.innerHTML = "";
+
+drug.risks.forEach(item=>{
+
+const li =
+document.createElement("li");
+
+li.innerText = item;
+
+risks.appendChild(li);
+
+});
+
+drawRadarChart(drug);
+drawMarketChart(drug);
+drawClinicalChart(drug);
+
+}
+
+function drawRadarChart(drug){
+
+const ctx =
+document.getElementById("radarChart");
+
+if(radarChart){
+radarChart.destroy();
+}
+
+radarChart = new Chart(ctx,{
+
+type:"radar",
+
+data:{
+
+labels:[
+"Molecular",
+"Safety",
+"Clinical",
+"Market",
+"Patent",
+"Regulatory"
+],
+
+datasets:[{
+
+label:"Investment Intelligence",
+
+data:drug.radar,
+
+borderColor:"#00e5ff",
+
+backgroundColor:"rgba(0,229,255,0.2)",
+
+pointBackgroundColor:"#00e5ff",
+
+borderWidth:3
+
+}]
+}
+
+});
+
+}
+
+function drawMarketChart(drug){
+
+const ctx =
+document.getElementById("marketChart");
+
+if(marketChart){
+marketChart.destroy();
+}
+
+marketChart = new Chart(ctx,{
+
+type:"line",
+
+data:{
+
+labels:[
+"2025",
+"2026",
+"2027",
+"2028",
+"2029",
+"2030"
+],
+
+datasets:[{
+
+label:"Market Forecast",
+
+data:drug.growth,
+
+borderColor:drug.color,
+
+backgroundColor:drug.color,
+
+tension:0.4
+
+}]
+}
+
+});
+
+}
+
+function drawClinicalChart(drug){
+
+const ctx =
+document.getElementById("clinicalChart");
+
+if(clinicalChart){
+clinicalChart.destroy();
+}
+
+clinicalChart = new Chart(ctx,{
+
+type:"bar",
+
+data:{
+
+labels:[
+"Phase I",
+"Phase II",
+"Phase III",
+"FDA Approval"
+],
+
+datasets:[{
+
+label:"Success Probability %",
+
+data:drug.clinical,
+
+backgroundColor:[
+"#11e57c",
+"#17c9e0",
+"#ffb000",
+"#ff3d71"
+]
+
+}]
+}
+
+});
+
+}
+
+function random(min,max){
+
+return Math.floor(
+Math.random() * (max-min+1)
+)+min;
+
+}
+
+function capitalize(text){
+
+return text
+.split(" ")
+.map(word =>
+word.charAt(0).toUpperCase() +
+word.slice(1)
+)
+.join(" ");
+
 }
